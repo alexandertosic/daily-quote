@@ -1,0 +1,76 @@
+import pygame
+import dynamic_font
+from random import randint
+from math import ceil
+
+pygame.init()
+
+screen = pygame.display.set_mode((1600, 900))
+center = (screen.get_width() // 2, screen.get_height() // 2)
+pygame.display.set_caption("Daily Quote")
+
+font = dynamic_font.DynamicFont()
+
+
+# Get the daily quote 
+def get_quote():
+    return "Time is relative, or so they say at least but i dont know what im saying. This is a whole lot of junk. So what am i even supposed to be writing here?"
+
+
+# Format the quote to fit the screen
+def render_quote(quote, font_renderer, color) -> pygame.Surface:
+
+    # Render and check if it fits
+    surf = font_renderer.render(text=quote, size=60, color=color)
+    width_factor = ceil(surf.get_width() / 1280) # How many times wider it is than 1280px
+
+    if width_factor > 1:
+        length = len(quote)
+        div_distance = length / width_factor
+        divs = [round((i+1) * div_distance) for i in range(width_factor-1)] # Divides string into divs (approximation for line breaks)
+
+        # This loop places line breaks between words the next whitespace after each div
+        listed_quote = list(quote)
+        newline_next = False # Decides whether the next space should be a newline
+        for index, letter in enumerate(listed_quote):
+            if index in divs:
+                newline_next = True
+            if letter == " " and newline_next:
+                newline_next = False
+                listed_quote[index] = "\n"
+        quote = "".join(listed_quote)
+
+        surf = font_renderer.render(text=quote, size=60, color=color)
+
+    return surf
+
+
+# Generate a random color that fits the app
+def get_color(min=0, max=255):
+    return [randint(min, max) for i in range(3)]
+
+
+gradient = dynamic_font.gradient([get_color(min=0, max=160) for i in range(3)], randint(0, 90))
+
+text_surf = render_quote(get_quote(), font, gradient)
+text_rect = text_surf.get_rect(center=center)
+
+background_color = get_color(min=100, max=240)
+
+
+running = True
+while running:
+
+    running = True
+    while running:
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                running = False
+
+        screen.fill(background_color)  # Fill the screen
+
+        screen.blit(text_surf, text_rect)
+
+        pygame.display.flip()  # Update the display
+
+    pygame.quit()
