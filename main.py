@@ -30,7 +30,7 @@ font = dynamic_font.DynamicFont(str(font_path))
 # Get the daily quote 
 def get_quote():
     try:
-        response = requests.get("https://zenquotes.io/api/today", timeout=5)
+        response = requests.get("https://zenquotes.io/api/today", timeout=12)
         response.raise_for_status()
         data = response.json()[0]
         loaded_quote = data["q"] + " - " + data["a"]
