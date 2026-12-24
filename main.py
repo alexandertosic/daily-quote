@@ -1,11 +1,13 @@
 import pygame
 import dynamic_font
+import requests
 from random import randint
 from math import ceil
 
 pygame.init()
 
 screen = pygame.display.set_mode((1600, 900))
+border = 30
 center = (screen.get_width() // 2, screen.get_height() // 2)
 pygame.display.set_caption("Daily Quote")
 
@@ -14,7 +16,14 @@ font = dynamic_font.DynamicFont()
 
 # Get the daily quote 
 def get_quote():
-    return "Time is relative, or so they say at least but i dont know what im saying. This is a whole lot of junk. So what am i even supposed to be writing here?"
+    try:
+        response = requests.get("https://zenquotes.io/api/today", timeout=5)
+        response.raise_for_status()
+        data = response.json()[0]
+        loaded_quote = data["q"] + " - " + data["a"]
+        return loaded_quote
+    except:
+        return "Error loading quote. Please check your internet connection."
 
 
 # Format the quote to fit the screen
@@ -56,6 +65,7 @@ text_surf = render_quote(get_quote(), font, gradient)
 text_rect = text_surf.get_rect(center=center)
 
 background_color = get_color(min=100, max=240)
+credits = font.render(text="Quotes provided by ZenQuotes API: https://zenquotes.io", size=20, color=(0,0,0))
 
 
 running = True
@@ -68,6 +78,8 @@ while running:
                 running = False
 
         screen.fill(background_color)  # Fill the screen
+        pygame.draw.rect(surface=screen, color=(0,0,0), rect=(0, 0,screen.get_width(), screen.get_height()), width=border)
+        screen.blit(credits, (border + 2, screen.get_height() - border - credits.get_height() + 2))
 
         screen.blit(text_surf, text_rect)
 
