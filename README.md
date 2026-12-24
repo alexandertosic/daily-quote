@@ -1,6 +1,6 @@
 # Daily Quote - A new quote every day
 
-This is a simple app made with python and pygame that gives you a new quote every day from the worlds greatest minds. The app utilizes the ZenQuotes api (https://zenquotes.io/api/today).
+This is a simple app made with python and pygame that gives you a new quote every day from the worlds greatest minds. The app utilizes the ZenQuotes api (https://zenquotes.io).
 
 ## Features
 
@@ -26,7 +26,7 @@ Requires packages (pip 25.1.1):
 
 ## How to use
 
-After installing, run using python. The UI is simple, but make sure you are connected to the internet.
+After installing, run using python. The UI is simple, but make sure you are connected to the internet. Note that the API only supports a limited amount of requests within a timeframe. Keep this in mind if building on this project. During regular usage reaching usage limits is uncommon. API link: (https://zenquotes.io/api/today).
 
 Optionally, turn the project into an executable using pyinstaller to make startup easier.
 
